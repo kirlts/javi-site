@@ -4,13 +4,14 @@
 
 ### Added
 
-- **Bio Formal:** Sección inicial con la trayectoria de 10 años de Dolly.
-- **Motor Visual 2000s:** Estética saturada Y2K/Web 2.0 (Scanlines CRT, Grilla CSS, Glossy Buttons).
-- **Ruptura Vent Art:** Cambio de atmósfera automático a modo grunge/oscuro.
+- **Portafolio SPA:** Arquitectura Single Page Application nativa gestionada en DOM con vistas "Mi Universo" y "Galería".
+- **Secciones Temáticas:** Implementación de apartados ("Anime", "Chubi", "Vent Art", "Cuentos"), con cambios de atmósfera dinámicos (colores OKLCH) al hacer scroll.
+- **Galería Mágica:** Layout tipo Masonry para fotografías/dibujos, con un visor Lightbox de pantalla completa hecho en Vanilla TS.
+- **Animaciones al Vuelo:** Integración de IntersectionObservers para efectos `fade-up` en los elementos y transiciones de temática.
 
 ### Changed
 
-- **Pivote Estético Radical:** Abandono del estilo "Lienzo de Crayones" en favor de una densidad visual nostálgica de alta fidelidad.
+- **Pivote Estético Radical:** Abandono de la estructura anterior en blanco en favor de un diseño vibrante con tipografías "Winky Milky" y "Welcome Darling".
 - **Tipografía:** Cambio a `Gaegu` e `Indie Flower` (Stupid Dog Style).
 
 ### Removed

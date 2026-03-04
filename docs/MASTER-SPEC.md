@@ -1,31 +1,38 @@
-# MASTER-SPEC: Javi Portfolio (Blank Canvas)
+# MASTER-SPEC: Javi Portfolio (Dolly Rodentia SPA)
 
-> **Propósito:** Lienzo en blanco con la infraestructura base preparada (Vite + TailwindCSS v4) para el nuevo sitio.
+> **Propósito:** Portafolio interactivo "Single Page Application" (SPA) para la talentosa ilustradora Dolly Rodentia, con temática visual dinámica liderada por TailwindCSS v4 y Vanilla TS.
 
 ## 1. El Propósito Guía (Outcome)
 
-Construir una nueva experiencia desde cero, respetando los dibujos previamente existentes en `public/sketches/` y la estructura Kairós.
+Construir una experiencia digital fluida que sirva como galería personal, organizando los diferentes estilos de dibujo ("Anime", "Chubi", "Vent Art", "Cuentos") con cambios de atmósfera dinámicos mientras se hace scroll, e incluyendo una Galería Mágica inmersiva.
 
 ## 2. Definición del Artefacto (Output)
 
 - **Framework:** Vanilla Typescript + Vite.
-- **Estilos:** TailwindCSS v4.
-- **Estructura Base:** HTML5 limpio listamente preparado para la nueva capa de diseño.
+- **Estilos:** TailwindCSS v4 (Variables oklch para transiciones fluidas de color).
+- **Tipografías:** "Winky Milky" (Display) y "Welcome Darling" (Sans).
+- **Estructura Base:** SPA ligero con dos vistas principales (`view-universo` y `view-galeria`) con navegación manual en DOM y animaciones basadas en `IntersectionObserver`.
 
 ## 3. Requisitos de Usuario
 
 - [x] Repositorio limpio (borrón y cuenta nueva).
-- [x] Tailwind configurado.
-- [ ] Definir la nueva dirección técnica visual.
+- [x] Navegación SPA fluida sin dependencias pesadas.
+- [x] Transiciones automáticas de "atmósfera" (color de fondo) por sección.
+- [x] Galería con Masonry layout para optimizar el espacio entre imágenes.
+- [x] Modal Lightbox integrado para la galería.
+- [x] Animaciones "fade-up" al hacer scroll en los elementos.
 
 ## 4. Límites y Restricciones (Límites Intransgredibles)
 
 - **Conservación de Data:** Mantenimiento intacto del contenido en `Dibujos Dolly`, `public/sketches` y variables de Kairós en `.agent`.
+- **Vanilla Approach:** Prohibido el uso de React, Vue o similares. Toda la interacción del SPA y modal debe ser programada en Vanilla TS (`src/main.ts`).
 
 ## 5. Trade-offs y Decisiones Técnicas
 
-- Se migró a TailwindCSS v4 con uso de `@tailwindcss/vite` para la inyección de estilos, removiendo las configuraciones manuales de v3 y limpiando la complejidad previa.
+- **TailwindCSS v4:** Se ha migrado a la versión v4 aprovechando `@tailwindcss/vite` para prescindir de complejas configuraciones manuales.
+- **Navegación SPA por DOM:** Se alternan las clases `hidden` y `opacity-0` de bloques lógicos en `index.html` sin intervención de router, primando la velocidad y el diseño visual sobre abstracciones arquitectónicas.
+- **Intersection Observers:** Utilizados extensivamente para disparar las animaciones visuales (fade) y transiciones de los temas (Anime, Chubi, Vent, Cuentos) eficientemente.
 
 ## 6. Preguntas Abiertas e Incertidumbre
 
-- [ ] ¿Cuál será la nueva estética a aplicar?
+- [ ] ¿Cómo gestionar la adición dinámica de nuevas imágenes a la galería sin tocar el HTML crudo sistemáticamente (posible JSON data fetch)?
