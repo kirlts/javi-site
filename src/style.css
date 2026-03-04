@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+    --color-anime-bg: oklch(90% 0.04 15);
+    --color-chubi-bg: oklch(92% 0.05 220);
+    --color-vent-bg: oklch(15% 0.02 0);
+    --color-vent-accent: oklch(50% 0.2 25);
+    --color-cuentos-bg: oklch(88% 0.1 140);
+
+    --font-display: "Winky Milky", cursive;
+    --font-sans: "Welcome Darling", sans-serif;
+}
+
+/* Base resets & transitions for infinite scroll */
+html {
+    scroll-behavior: smooth;
+    transition: background-color 0.8s ease-in-out, color 0.8s ease-in-out;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-anime-bg);
+    /* Default initial */
+    color: oklch(20% 0.01 20);
+    overflow-x: hidden;
+}
+
+/* Dynamic background classes governed by JS */
+body.theme-anime {
+    background-color: var(--color-anime-bg);
+    color: oklch(20% 0.01 20);
+}
+
+body.theme-chubi {
+    background-color: var(--color-chubi-bg);
+    color: oklch(20% 0.01 20);
+}
+
+body.theme-vent {
+    background-color: var(--color-vent-bg);
+    color: oklch(95% 0.01 20);
+}
+
+body.theme-cuentos {
+    background-color: var(--color-cuentos-bg);
+    color: oklch(20% 0.01 20);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+    font-family: var(--font-display);
+}
+
+/* Section visibility animations using intersection observer */
+.fade-up-element {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-up-element.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}

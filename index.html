@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portafolio de Dolly Rodentia, ilustradora digital independiente." />
+    <title>Dolly Rodentia | Portfolio</title>
+
+    <!-- Font imports -->
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/winky-milky');
+        @import url('https://fonts.cdnfonts.com/css/welcome-darling');
+    </style>
+</head>
+
+<body class="theme-anime scroll-smooth antialiased">
+
+    <!-- Navbar SPA -->
+    <nav id="main-nav" class="fixed top-0 w-full z-50 p-4 transition-transform duration-500 ease-in-out">
+        <div
+            class="container mx-auto max-w-lg bg-white/40 backdrop-blur-xl rounded-full shadow-lg border-2 border-white/50 p-2 flex justify-between items-center relative overflow-hidden">
+            <!-- Glider for active state -->
+            <div id="nav-glider"
+                class="absolute top-2 left-2 bottom-2 w-[calc(50%-0.5rem)] bg-white rounded-full shadow-[0_2px_10px_rgba(0,0,0,0.1)] transition-transform duration-500 ease-in-out z-0">
+            </div>
+
+            <button id="btn-universo"
+                class="w-1/2 py-2 text-center font-display text-2xl text-pink-600 relative z-10 transition-colors duration-300 pointer-events-none">Mi
+                Universo</button>
+            <button id="btn-galeria"
+                class="w-1/2 py-2 text-center font-display text-2xl text-gray-500 hover:text-pink-400 relative z-10 transition-colors duration-300">Galería</button>
+        </div>
+    </nav>
+
+    <!-- Vista Principal: Universo -->
+    <main id="view-universo" class="w-full transition-opacity duration-700 opacity-100">
+        <!-- Hero Header -->
+        <header class="w-full min-h-screen flex justify-center items-center section-trigger bg-black relative"
+            data-theme="anime">
+            <img src="/assets/graphics/baner.png" alt="Portfolio Dolly Rodentia"
+                class="w-full h-full object-cover min-h-screen" />
+
+            <!-- Scrolldown bounce indicator -->
+            <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-bounce z-20 text-white opacity-80 cursor-pointer hover:opacity-100"
+                onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">
+                <svg class="w-16 h-16 drop-shadow-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                        d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+            </div>
+        </header>
+
+        <!-- About Me Section -->
+        <section id="about"
+            class="min-h-[70vh] flex flex-col items-center justify-center container mx-auto px-6 py-24 gap-12 section-trigger"
+            data-theme="anime">
+            <h2 class="text-5xl md:text-7xl font-display text-white mb-4 drop-shadow-md">¿Quién soy?</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12 w-full max-w-5xl">
+                <div
+                    class="bg-white/60 backdrop-blur-md rounded-3xl p-10 flex-1 shadow-2xl fade-up-element relative border-2 border-white/50">
+                    <div class="absolute -top-4 -left-4 w-12 h-6 bg-yellow-300 transform -rotate-6 shadow-sm"></div>
+                    <p class="text-xl md:text-2xl leading-relaxed text-gray-800 font-medium">
+                        ¡Hola! Soy <span class="text-pink-600 font-bold">Dolly</span>, y este es mi rincón creativo en
+                        el
+                        universo digital.
+                        Como ilustradora independiente chilena, mi viaje es una exploración constante de técnicas y
+                        emociones que dan vida a mundos únicos. A través de los años, mi trazo ha mutado desde la
+                        anatomía
+                        precisa hasta la locura expresiva más visceral. ¡Déjame guiarte por las distintas facetas de mi
+                        arte!
+                    </p>
+                </div>
+                <div
+                    class="fade-up-element w-full md:w-1/2 flex items-center justify-center rounded-3xl overflow-hidden shadow-2xl border-4 border-white transform rotate-2 hover:rotate-0 transition-transform duration-500 bg-white">
+                    <video src="/assets/animation/animación claus.mp4" autoplay loop muted playsinline
+                        class="w-full h-auto object-cover aspect-square"></video>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estilo Anime -->
+        <section id="anime" class="min-h-screen container mx-auto px-6 py-24 section-trigger" data-theme="anime">
+            <div
+                class="flex flex-col md:flex-row items-start md:items-center justify-between mb-16 gap-8 relative z-10 w-full max-w-6xl mx-auto">
+                <div class="flex-1 fade-up-element">
+                    <h2 class="text-6xl md:text-8xl font-display text-white mb-6 drop-shadow-lg">Estilo Anime</h2>
+                    <div
+                        class="bg-white/50 p-8 rounded-3xl backdrop-blur-md shadow-xl text-gray-800 border-2 border-white/50">
+                        <p class="text-xl leading-relaxed">
+                            Aunque la etiqueta "anime" me quede chica, es el inicio de todo mi proceso serio. Aquí juego
+                            al
+                            límite entre el rigor de la anatomía y la paleta de colores vibrantes o pasteles. Es un
+                            acercamiento más maduro hacia la forma y la proporción humana, sin perder la identidad
+                            mágica.
+                        </p>
+                    </div>
+                </div>
+                <!-- Gato guiador reubicado -->
+                <div
+                    class="w-64 md:w-96 fade-up-element self-end md:self-auto drop-shadow-2xl z-20 hover:-translate-y-4 transition-transform duration-500">
+                    <img src="/assets/graphics/gato señalando.png" alt="Gato guía"
+                        class="w-full h-auto transform -rotate-3" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center max-w-6xl mx-auto">
+                <div
+                    class="bg-white p-4 pb-12 shadow-2xl transform rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-300 fade-up-element border-2 border-gray-100">
+                    <div class="aspect-[4/5] bg-pink-100 overflow-hidden relative rounded-md">
+                        <img src="/assets/drawings/anime/chica frutilla.webp" alt="Ilustración estilo anime"
+                            class="object-cover w-full h-full" />
+                    </div>
+                </div>
+                <div
+                    class="bg-white p-4 pb-12 shadow-2xl transform -rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-300 fade-up-element mt-12 md:mt-0 border-2 border-gray-100">
+                    <div class="aspect-[4/5] bg-pink-100 overflow-hidden relative rounded-md">
+                        <img src="/assets/drawings/anime/fan art marceline.webp" alt="Ilustración estilo anime"
+                            class="object-cover w-full h-full" />
+                    </div>
+                </div>
+                <div
+                    class="bg-white p-4 pb-12 shadow-2xl transform rotate-1 hover:rotate-0 hover:scale-105 transition-all duration-300 fade-up-element border-2 border-gray-100">
+                    <div class="aspect-[4/5] bg-pink-100 overflow-hidden relative rounded-md">
+                        <img src="/assets/drawings/anime/fanart deltarune.webp" alt="Ilustración estilo anime"
+                            class="object-cover w-full h-full" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estilo Chubi -->
+        <section id="chubi" class="min-h-screen relative overflow-hidden container mx-auto px-6 py-24 section-trigger"
+            data-theme="chubi">
+            <div class="absolute top-10 left-10 opacity-60 w-32"><svg viewBox="0 0 24 24" fill="white"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M17.5 19C19.9853 19 22 16.9853 22 14.5C22 12.1384 20.1802 10.2014 17.8596 10.0195C17.4265 6.64367 14.5385 4 11 4C7.13401 4 4 7.13401 4 11C4 11.2338 4.01146 11.4648 4.03387 11.6924C2.31688 12.3995 1 14.0722 1 16C1 18.2091 2.79086 20 5 20H17.5V19Z" />
+                </svg></div>
+            <div class="absolute top-40 right-20 opacity-40 w-48"><svg viewBox="0 0 24 24" fill="white"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M17.5 19C19.9853 19 22 16.9853 22 14.5C22 12.1384 20.1802 10.2014 17.8596 10.0195C17.4265 6.64367 14.5385 4 11 4C7.13401 4 4 7.13401 4 11C4 11.2338 4.01146 11.4648 4.03387 11.6924C2.31688 12.3995 1 14.0722 1 16C1 18.2091 2.79086 20 5 20H17.5V19Z" />
+                </svg></div>
+
+            <div class="flex flex-col md:flex-row items-center gap-16 relative z-10 w-full max-w-6xl mx-auto">
+                <div class="w-full md:w-1/2 fade-up-element relative">
+                    <div
+                        class="absolute -top-32 -left-12 w-64 md:w-80 transition-transform duration-500 hover:rotate-6 drop-shadow-[0_20px_20px_rgba(0,0,0,0.15)] z-20">
+                        <img src="/assets/graphics/gato con sombrero.png" alt="Gato con sombrero gigante"
+                            class="w-full h-auto" />
+                    </div>
+                    <div class="pt-24 mt-16 md:mt-24">
+                        <h2 class="text-6xl md:text-8xl font-display text-white mb-8 drop-shadow-md">Chubi</h2>
+                        <p
+                            class="text-xl bg-white/60 p-10 rounded-[3rem] backdrop-blur-md shadow-2xl text-gray-800 leading-relaxed border-2 border-white/40">
+                            Una evolución personal que toma raíces del clásico "chibi", pero inyectado con una
+                            sobredosis de
+                            expresividad cartoon. Exagero la anatomía visual para crear un impacto tierno pero
+                            insolente.
+                            ¡Es pura energía y trazos orgánicos!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 grid grid-cols-2 gap-6 pt-12">
+                    <div class="fade-up-element transform hover:scale-105 transition-transform duration-500">
+                        <img src="/assets/drawings/chubi/dibujo de un OC.webp"
+                            class="w-full rounded-[2rem] shadow-xl border-[6px] border-white object-cover aspect-square" />
+                    </div>
+                    <div
+                        class="fade-up-element translate-y-12 transform hover:scale-105 transition-transform duration-500">
+                        <img src="/assets/drawings/chubi/fan art rainbow dash.webp"
+                            class="w-full rounded-[2rem] shadow-xl border-[6px] border-white object-cover aspect-square" />
+                    </div>
+                    <div
+                        class="col-span-2 mt-8 fade-up-element z-10 transform hover:scale-105 transition-transform duration-500">
+                        <img src="/assets/drawings/chubi/autorretrato dolly.webp"
+                            class="w-3/4 mx-auto rounded-[2rem] shadow-2xl border-[8px] border-white -rotate-3" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vent Art (Death transition) -->
+        <section id="vent-art"
+            class="min-h-screen py-32 section-trigger transition-all duration-[1500ms] ease-out relative overflow-hidden"
+            data-theme="vent">
+            <div class="absolute inset-0 opacity-[0.03] pointer-events-none"
+                style="background-image: url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E');">
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-24 fade-up-element">
+                    <h2
+                        class="text-7xl md:text-9xl font-display text-[var(--color-vent-accent)] mb-8 drop-shadow-[0_0_20px_rgba(255,0,0,0.6)] uppercase tracking-widest">
+                        Vent art</h2>
+                    <div
+                        class="max-w-4xl mx-auto border-l-[6px] border-[var(--color-vent-accent)] bg-black/40 p-8 rounded-r-3xl backdrop-blur-sm">
+                        <p class="text-2xl text-gray-300 text-left leading-relaxed font-light">
+                            Aquí la estética muere y renace desde las entrañas. El vent art es mi catarsis brutal: el
+                            lienzo
+                            donde dreno la emocionalidad sin filtros. Es la oscuridad visceral, colores opresivos y una
+                            belleza dolorosa que no pide disculpas por existir.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-12 justify-center items-center">
+                    <div class="w-full md:w-1/3 fade-up-element">
+                        <img src="/assets/drawings/anime/vent art/flores muertas vent art.webp"
+                            class="w-full object-cover aspect-[3/4] border-2 border-[var(--color-vent-accent)] grayscale hover:grayscale-0 transition-all duration-[800ms] rounded-md hover:scale-105 shadow-[0_0_40px_rgba(150,0,0,0.3)]" />
+                    </div>
+                    <div class="w-full md:w-2/5 fade-up-element md:-translate-y-12">
+                        <img src="/assets/drawings/anime/vent art/dibujo de desahogo vent art.webp"
+                            class="w-full object-cover aspect-square border-[4px] border-[#900] shadow-[0_0_60px_rgba(200,20,20,0.6)] opacity-90 hover:opacity-100 scale-105 hover:scale-110 transition-all duration-700 rounded-sm z-20 relative" />
+                    </div>
+                    <div class="w-full md:w-1/3 fade-up-element">
+                        <img src="/assets/drawings/anime/vent art/vent art.webp"
+                            class="w-full object-cover aspect-[3/4] border-2 border-[var(--color-vent-accent)] grayscale hover:grayscale-0 transition-all duration-[800ms] rounded-md hover:scale-105 shadow-[0_0_40px_rgba(150,0,0,0.2)]" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estilo Cuentos -->
+        <section id="cuentos" class="min-h-[120vh] py-32 section-trigger relative overflow-hidden" data-theme="cuentos">
+            <div class="absolute inset-0 pointer-events-none opacity-[0.15]"
+                style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M30 0l4.3 25.7L60 30l-25.7 4.3L30 60l-4.3-25.7L0 30l25.7-4.3z\' fill=\'%23ffffff\' fill-rule=\'evenodd\'/%3E%3C/svg%3E'); background-size: 130px 130px;">
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10 flex flex-col items-center justify-center h-full">
+
+                <h2
+                    class="text-7xl md:text-[10rem] font-display text-white mb-16 drop-shadow-[0_15px_15px_rgba(0,0,0,0.2)] text-center w-full transform -rotate-2">
+                    Cuentos</h2>
+
+                <div
+                    class="flex flex-col md:flex-row items-center justify-center gap-16 mb-24 w-full max-w-6xl relative">
+                    <div
+                        class="w-72 md:w-[28rem] fade-up-element order-1 md:order-1 transform hover:scale-110 transition-transform duration-700 drop-shadow-[0_20px_20px_rgba(0,0,0,0.25)] z-20 -mt-10 md:-mr-16">
+                        <img src="/assets/graphics/gato meditando.png" alt="Gato Meditando Gigante"
+                            class="w-full h-auto" />
+                    </div>
+                    <div class="flex-1 order-2 md:order-2 z-10">
+                        <p
+                            class="text-xl md:text-2xl bg-white/70 p-12 rounded-[3rem] backdrop-blur-xl shadow-2xl fade-up-element text-gray-900 leading-loose border-2 border-white font-medium">
+                            El reino donde la realidad se fractura maravillosamente. Mis cuentos son lienzos
+                            psicodélicos
+                            llenos de color saturado e historias mágicas. ¿Los gatos? Son los testigos omnipresentes de
+                            estas
+                            visiones astrales, cruzando realidades que solo la ilustración puede cristalizar.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 max-w-6xl w-full">
+                    <div
+                        class="bg-white/90 p-4 rounded-[2.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] transform -rotate-3 hover:rotate-1 hover:scale-105 transition-all duration-500 fade-up-element border-4 border-white">
+                        <img src="/assets/drawings/cuentos/cena de amor.webp"
+                            class="w-full h-80 md:h-[400px] object-cover rounded-3xl" />
+                    </div>
+                    <div
+                        class="bg-white/90 p-4 rounded-[2.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] transform rotate-2 hover:-rotate-1 hover:scale-105 transition-all duration-500 fade-up-element mt-12 border-4 border-white">
+                        <img src="/assets/drawings/cuentos/pequeño picnic.webp"
+                            class="w-full h-80 md:h-[400px] object-cover rounded-3xl" />
+                    </div>
+                    <div
+                        class="bg-white/90 p-4 rounded-[2.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] transform -rotate-1 hover:rotate-2 hover:scale-105 transition-all duration-500 fade-up-element mt-24 border-4 border-white">
+                        <img src="/assets/drawings/galeria_magica/Copia de dibujo psicodélico.jpeg"
+                            class="w-full h-80 md:h-[400px] object-cover rounded-3xl" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer
+            class="bg-[#2a1635] border-t-8 border-[#3b1c4a] text-purple-100 flex flex-col items-center justify-center py-20 section-trigger relative overflow-hidden"
+            data-theme="anime">
+            <h2 class="text-4xl md:text-6xl font-display mb-8 drop-shadow-md">¿Trabajemos juntos?</h2>
+            <a href="https://www.instagram.com/dollyrodentia/" target="_blank" rel="noopener noreferrer"
+                class="group flex items-center gap-3 bg-white/10 hover:bg-white/20 px-8 py-4 rounded-full backdrop-blur-sm transition-all duration-300 border border-white/20 hover:border-white/50 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd"
+                        d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"
+                        clip-rule="evenodd" />
+                </svg>
+                <span class="text-xl md:text-2xl font-display font-medium">@dollyrodentia</span>
+            </a>
+            <p class="mt-12 text-blue-200/60 text-sm">© 2026 Dolly Rodentia Portfolio.</p>
+        </footer>
+    </main>
+
+    <!-- Vista Galería -->
+    <main id="view-galeria"
+        class="hidden w-full min-h-[120vh] bg-[#fff0f5] transition-opacity duration-700 opacity-0 pt-32 pb-24 px-6 relative"
+        data-theme="chubi">
+        <!-- Abstract pattern background -->
+        <div class="absolute inset-0 pointer-events-none opacity-[0.35]"
+            style="background-image: radial-gradient(#ffb6c1 2.5px, transparent 2.5px); background-size: 40px 40px;">
+        </div>
+
+        <div class="container mx-auto relative z-10 max-w-7xl">
+            <div class="text-center mb-16 fade-up-element w-full">
+                <h2
+                    class="text-7xl md:text-9xl font-display text-pink-500 mb-8 drop-shadow-[0_4px_4px_rgba(255,105,180,0.2)] transform -rotate-2 inline-block">
+                    Galería Mágica</h2>
+                <p
+                    class="text-xl md:text-3xl text-gray-700 bg-white/70 inline-block px-10 py-5 rounded-[2.5rem] backdrop-blur-md border-[3px] border-white shadow-xl mt-4 max-w-2xl transform rotate-1">
+                    Un muro sin fin explorando mis trazos y colores en formato polaroid.
+                </p>
+            </div>
+
+            <!-- Masonry Grid para Polaroids -->
+            <div id="gallery-grid" class="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-8 space-y-8 mt-12 pb-12">
+
+                <!-- Obras extraídas directamente de tu nueva carpeta de Galería -->
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/galeria_magica/Copia de fan art kagamine rin.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform rotate-2 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/galeria_magica/Copia de sirena de mayo.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_20px_40px_rgba(0,0,0,0.18)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform -rotate-1 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/galeria_magica/clown loco.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform rotate-3 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/galeria_magica/demonio vent art.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(200,0,0,0.2)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform -rotate-2 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/galeria_magica/demoñio.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform rotate-1 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/galeria_magica/fanart frutillita.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform -rotate-2 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/galeria_magica/fanart slowpoke.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform rotate-2 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/galeria_magica/gato religioso.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform -rotate-1 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/galeria_magica/princesa padme.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform rotate-1 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/galeria_magica/ñaaaaaa.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform -rotate-3 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/galeria_magica/Copia de dibujo psicodélico de música.jpeg"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform rotate-2 bg-white object-cover" />
+                </div>
+
+                <!-- Obras Originales que ya teníamos catalogadas -->
+                <div class="break-inside-avoid pt-10">
+                    <img src="/assets/drawings/anime/chica frutilla.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform -rotate-2 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/vent/WhatsApp Image 2024-11-20 at 17.51.52 (1).jpeg"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform rotate-1 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/cuentos/cena de amor.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform -rotate-1 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid pt-10">
+                    <img src="/assets/drawings/chubi/dibujo de un OC.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform rotate-3 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/anime/fan art marceline.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform rotate-1 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/anime/vent art/flores muertas vent art.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform -rotate-1 bg-white" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/chubi/autorretrato dolly.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform rotate-2 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid pt-6">
+                    <img src="/assets/drawings/cuentos/pequeño picnic.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform -rotate-2 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/anime/vent art/vent art.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform rotate-1 bg-white" />
+                </div>
+                <div class="break-inside-avoid pt-12">
+                    <img src="/assets/drawings/chubi/fan art rainbow dash.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform -rotate-3 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/anime/fanart deltarune.webp"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform rotate-2 bg-white object-cover" />
+                </div>
+                <div class="break-inside-avoid">
+                    <img src="/assets/drawings/cuentos/WhatsApp Image 2024-11-20 at 17.51.53.jpeg"
+                        class="gallery-item cursor-zoom-in w-full rounded-[1.5rem] border-[12px] border-white shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-[1.03] hover:z-10 transition-all duration-500 transform -rotate-1 bg-white object-cover" />
+                </div>
+            </div>
+
+            <div class="mt-24 mb-12 text-center fade-up-element z-10 relative">
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                    class="bg-pink-500 text-white px-10 py-5 rounded-full font-display text-3xl shadow-[0_10px_20px_rgba(255,105,180,0.4)] hover:bg-pink-400 hover:scale-110 hover:-translate-y-2 transition-all duration-500">Volver
+                    arriba</button>
+            </div>
+            <!-- Gatos mágicos finalizando la galería -->
+            <div class="absolute bottom-10 right-10 w-48 opacity-50 z-0">
+                <img src="/assets/graphics/gato con sombrero.png" alt="gato deco"
+                    class="w-full opacity-60 mix-blend-multiply" />
+            </div>
+            <div class="absolute top-40 left-10 w-32 opacity-50 z-0">
+                <img src="/assets/graphics/gato meditando.png" alt="gato deco"
+                    class="w-full opacity-60 mix-blend-multiply" />
+            </div>
+        </div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox"
+        class="fixed inset-0 z-[60] bg-black/95 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4 backdrop-blur-md cursor-zoom-out">
+        <button id="lightbox-close"
+            class="absolute top-6 right-6 text-white hover:text-pink-400 bg-white/10 hover:bg-white/20 rounded-full p-3 transition-colors duration-300 z-[70] cursor-pointer border border-white/20">
+            <svg class="w-8 h-8 drop-shadow-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <img id="lightbox-img" src=""
+            class="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl border-4 border-white/80 transform scale-95 transition-transform duration-300" />
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
