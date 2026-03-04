@@ -24,4 +24,9 @@ Este archivo registra restricciones tecnológicas específicas del proyecto actu
 
 ## Restricciones Activas
 
-*Sin restricciones registradas aún. Ejecutar `/kairos` para establecer el stack y las restricciones del proyecto.*
+### [RT-001] Entorno Atómico (Bazzite)
+**Origen:** /kairos
+**Fecha:** 2026-03-03
+**Restricción:** No se pueden ejecutar binarios de desarrollo (npm, node, vite, tsc) directamente en el host inmutable (Bazzite).
+**Alternativa aprobada:** Prefijar siempre con `distrobox enter dev -- [comando]`.
+

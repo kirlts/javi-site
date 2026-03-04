@@ -26,6 +26,8 @@ Construir una experiencia digital fluida que sirva como galería personal, organ
 
 - **Conservación de Data:** Mantenimiento intacto del contenido en `Dibujos Dolly`, `public/sketches` y variables de Kairós en `.agent`.
 - **Vanilla Approach:** Prohibido el uso de React, Vue o similares. Toda la interacción del SPA y modal debe ser programada en Vanilla TS (`src/main.ts`).
+- **Entorno Atómico (Bazzite):** El sistema operativo host es inmutable. ESTÁ PROHIBIDO ejecutar `npm`, `node` o `vite` directamente en el host.
+- **Uso Obligatorio de Distrobox:** Todo comando de desarrollo DEBE prefijarse con `distrobox enter dev -- [comando]`.
 
 ## 5. Trade-offs y Decisiones Técnicas
 
