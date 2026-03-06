@@ -1,14 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-    --color-anime-bg: oklch(90% 0.04 15);
-    --color-chubi-bg: oklch(92% 0.05 220);
-    --color-vent-bg: oklch(15% 0.02 0);
+    --color-pink-line: oklch(88% 0.18 350 / 0.28);
+    /* Contraste aumentado para visibilidad */
+    --color-bg-white: oklch(98.5% 0.005 350);
+    /* Blanco suavizado para evitar fatiga visual */
+
+    /* Temas Dinámicos */
+    --color-anime-bg: oklch(98% 0.02 350);
+    --color-chubi-bg: oklch(96% 0.04 350);
+    --color-vent-bg: oklch(10% 0.1 0);
     --color-vent-accent: oklch(50% 0.2 25);
     --color-cuentos-bg: oklch(88% 0.1 140);
 
-    --font-display: "Winky Milky", cursive;
-    --font-sans: "Welcome Darling", sans-serif;
+    --font-display: "Bricolage Grotesque", sans-serif;
+    --font-sans: "Space Grotesque", sans-serif;
 }
 
 /* Base resets & transitions for infinite scroll */
@@ -19,32 +25,132 @@ html {
 
 body {
     font-family: var(--font-sans);
-    background-color: var(--color-anime-bg);
-    /* Default initial */
+    background-color: var(--color-bg-white);
+    background-image:
+        linear-gradient(var(--color-pink-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--color-pink-line) 1px, transparent 1px);
+    background-size: 50px 50px;
     color: oklch(20% 0.01 20);
     overflow-x: hidden;
+    width: 100%;
+    /* Transición de fondo acelerada para agilidad global si es necesario */
+    transition: background-color 0.4s ease-in-out, color 0.5s ease-in-out;
 }
 
-/* Dynamic background classes governed by JS */
-body.theme-anime {
-    background-color: var(--color-anime-bg);
-    color: oklch(20% 0.01 20);
+/* Sections with layered backgrounds for 'Muerte del Color' cross-fade */
+.section-trigger {
+    position: relative;
+    background: transparent !important;
+    transition: none;
+    opacity: 1;
+    visibility: visible;
 }
 
-body.theme-chubi {
-    background-color: var(--color-chubi-bg);
-    color: oklch(20% 0.01 20);
+/* Capa de fondo que maneja el cross-fade dramático */
+.section-trigger::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
 }
 
-body.theme-vent {
-    background-color: var(--color-vent-bg);
+.section-trigger.is-active::before {
+    opacity: 1;
+}
+
+section#portfolio-vent[data-theme="vent"] {
     color: oklch(95% 0.01 20);
 }
 
-body.theme-cuentos {
-    background-color: var(--color-cuentos-bg);
-    color: oklch(20% 0.01 20);
+section#portfolio-vent[data-theme="vent"]::before {
+    background-color: var(--color-vent-bg);
+    /* Grid original restaurado en la capa de fondo */
+    background-image:
+        linear-gradient(oklch(30% 0.1 20 / 0.4) 1px, transparent 1px),
+        linear-gradient(90deg, oklch(30% 0.1 20 / 0.4) 1px, transparent 1px);
+    background-size: 50px 50px;
 }
+
+section#portfolio-vent[data-theme="vent"]>* {
+    position: relative;
+    z-index: 1;
+}
+
+section#portfolio-cuentos[data-theme="cuentos"]::before {
+    background-color: var(--color-cuentos-bg);
+    background-image: radial-gradient(circle at center, oklch(100% 0.2 140 / 0.05) 0%, transparent 80%);
+    background-size: 100vw 100vh;
+    animation: psychedelic-bg 8s infinite alternate ease-in-out;
+}
+
+footer[data-theme="cuentos"] {
+    background-color: #2a1635 !important;
+    border-top: 8px solid #3b1c4a;
+    position: relative;
+    z-index: 10;
+}
+
+/* Dynamic background classes governed by JS for global elements only */
+body.theme-vent {
+    color: oklch(95% 0.01 20);
+}
+
+body.theme-vent .text-pink-600 {
+    color: var(--color-vent-accent);
+}
+
+body.theme-cuentos {
+    /* El body ya no manda el fondo principal para evitar sangrado, pero sincroniza UI */
+}
+
+@keyframes psychedelic-bg {
+    0% {
+        background-color: oklch(92% 0.08 150);
+    }
+
+    25% {
+        background-color: oklch(90% 0.1 310);
+    }
+
+    50% {
+        background-color: oklch(88% 0.12 60);
+    }
+
+    75% {
+        background-color: oklch(91% 0.09 210);
+    }
+
+    100% {
+        background-color: oklch(92% 0.08 150);
+    }
+}
+
+/* Lógica específica para Gato con Sombrero */
+.gato-sombrero-interactivo {
+    transition: all 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+    transform-origin: bottom center;
+}
+
+.gato-sombrero-interactivo:hover {
+    transform: scale(1.1) rotate(12deg);
+    /* Inclinación un poco más visible pero sutil */
+    filter: drop-shadow(0 0 15px oklch(70% 0.2 350 / 0.4));
+}
+
+/* Lógica específica para Gato Meditando (Restaurada) */
+.gato-meditando-interactivo {
+    transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gato-meditando-interactivo:hover {
+    transform: scale(1.05);
+    /* Solo escala sutil, nada de rotación */
+    filter: drop-shadow(0 0 20px oklch(70% 0.2 350 / 0.3));
+}
+
 
 h1,
 h2,

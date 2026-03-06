@@ -25,115 +25,159 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const themeObserver = new IntersectionObserver(
         (entries) => {
+
             entries.forEach((entry) => {
+                const section = entry.target as HTMLElement;
+                const theme = section.getAttribute('data-theme');
+
                 if (entry.isIntersecting) {
-                    const theme = entry.target.getAttribute('data-theme');
+                    // Activar sección y tema
+                    section.classList.add('is-active');
                     if (theme) {
-                        document.body.className = `theme-${theme} scroll-smooth antialiased transition-colors duration-1000 ease-in-out`;
+                        document.body.className = `theme-${theme} antialiased`;
                     }
+                } else {
+                    // Desactivar sección al salir
+                    section.classList.remove('is-active');
                 }
             });
         },
         {
             root: null,
-            rootMargin: '-50% 0px -50% 0px',
-            threshold: 0,
+            // Umbral calibrado para que el fundido cruzado sea orgánico (Muerte del Color)
+            rootMargin: '-10% 0px -10% 0px',
+            threshold: [0, 0.2, 0.4, 0.6, 0.8, 1.0]
         }
     );
 
     sections.forEach((section) => themeObserver.observe(section));
 
-    // 3. SPA Navigation Logic
-    const btnUniverso = document.getElementById('btn-universo');
-    const btnGaleria = document.getElementById('btn-galeria');
-    const navGlider = document.getElementById('nav-glider');
+    // Refuerzo para scroll inverso y sincronización de clases
+    window.addEventListener('scroll', () => {
+        // Buscamos la sección que está más al centro de la pantalla
+        const currentSections = Array.from(sections);
+        const middleViewport = window.scrollY + (window.innerHeight / 2);
+
+        let activeSection: HTMLElement | null = null;
+
+        currentSections.forEach(sec => {
+            const htmlSec = sec as HTMLElement;
+            const top = htmlSec.offsetTop;
+            const bottom = top + htmlSec.offsetHeight;
+
+            if (middleViewport >= top && middleViewport <= bottom) {
+                activeSection = htmlSec;
+            }
+        });
+
+        if (activeSection) {
+            const theme = (activeSection as HTMLElement).getAttribute('data-theme');
+
+            (activeSection as HTMLElement).classList.add('is-active');
+
+            if (theme && !document.body.classList.contains(`theme-${theme}`)) {
+                document.body.className = `theme-${theme} antialiased`;
+            }
+        }
+
+    }, { passive: true });
+
+    // 3. SPA Navigation Logic Redesigned (Inicio, Galería, Contacto)
+    const navHome = document.getElementById('nav-about');
+    const navGallery = document.getElementById('nav-gallery');
+    const navContact = document.getElementById('nav-contact');
+
     const viewUniverso = document.getElementById('view-universo');
     const viewGaleria = document.getElementById('view-galeria');
 
-    if (btnUniverso && btnGaleria && navGlider && viewUniverso && viewGaleria) {
-        btnGaleria.addEventListener('click', () => {
-            // Activar Tab Galería
-            navGlider.classList.add('translate-x-[102%]'); // Se mueve al segundo botón
+    const updateNavActive = (activeId: string) => {
+        [navHome, navGallery, navContact].forEach(btn => {
+            if (!btn) return;
+            if (btn.id === activeId) {
+                btn.classList.add('text-pink-600', 'font-bold');
+                btn.classList.remove('text-gray-500');
+            } else {
+                btn.classList.remove('text-pink-600', 'font-bold');
+                btn.classList.add('text-pink-600'); // Mantener rosa pero sin negrita por defecto en este diseño
+            }
+        });
+    };
 
-            btnGaleria.classList.remove('text-gray-500', 'hover:text-pink-400');
-            btnGaleria.classList.add('text-pink-600', 'pointer-events-none');
+    const switchView = (to: 'universo' | 'galeria', sectionId?: string) => {
+        if (!viewUniverso || !viewGaleria) return;
 
-            btnUniverso.classList.remove('text-pink-600', 'pointer-events-none');
-            btnUniverso.classList.add('text-gray-500', 'hover:text-pink-400');
-
-            // Transición de vistas
-            viewUniverso.classList.remove('opacity-100');
+        if (to === 'universo') {
+            if (viewUniverso.classList.contains('hidden')) {
+                viewGaleria.classList.add('opacity-0');
+                setTimeout(() => {
+                    viewGaleria.classList.add('hidden');
+                    viewUniverso.classList.remove('hidden');
+                    if (sectionId) {
+                        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'instant' });
+                    } else {
+                        window.scrollTo({ top: 0, behavior: 'instant' });
+                    }
+                    setTimeout(() => viewUniverso.classList.add('opacity-100'), 50);
+                }, 500);
+            } else if (sectionId) {
+                document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+            }
+        } else {
             viewUniverso.classList.add('opacity-0');
-
             setTimeout(() => {
                 viewUniverso.classList.add('hidden');
                 viewGaleria.classList.remove('hidden');
                 window.scrollTo({ top: 0, behavior: 'instant' });
-
-                setTimeout(() => {
-                    viewGaleria.classList.remove('opacity-0');
-                    document.body.className = `theme-chubi scroll-smooth antialiased transition-colors duration-1000 ease-in-out`;
-                }, 50);
+                setTimeout(() => viewGaleria.classList.remove('opacity-0'), 50);
             }, 500);
-        });
-
-        btnUniverso.addEventListener('click', () => {
-            // Activar Tab Universo
-            navGlider.classList.remove('translate-x-[102%]');
-
-            btnUniverso.classList.remove('text-gray-500', 'hover:text-pink-400');
-            btnUniverso.classList.add('text-pink-600', 'pointer-events-none');
-
-            btnGaleria.classList.remove('text-pink-600', 'pointer-events-none');
-            btnGaleria.classList.add('text-gray-500', 'hover:text-pink-400');
-
-            // Transición de vistas
-            viewGaleria.classList.add('opacity-0');
-
-            setTimeout(() => {
-                viewGaleria.classList.add('hidden');
-                viewUniverso.classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'instant' });
-
-                setTimeout(() => {
-                    viewUniverso.classList.add('opacity-100');
-                    viewUniverso.classList.remove('opacity-0');
-                    document.body.className = `theme-anime scroll-smooth antialiased transition-colors duration-1000 ease-in-out`;
-                }, 50);
-            }, 500);
-        });
-    }
-
-    // 4. Nav Autohide on Scroll
-    const mainNav = document.getElementById('main-nav');
-    let lastScrollY = window.scrollY;
-
-    window.addEventListener('scroll', () => {
-        if (!mainNav) return;
-
-        if (window.scrollY > lastScrollY && window.scrollY > 100) {
-            // Scrolling down & past top -> Hide Nav
-            mainNav.classList.add('-translate-y-full');
-        } else {
-            // Scrolling up -> Show Nav
-            mainNav.classList.remove('-translate-y-full');
         }
+    };
 
-        lastScrollY = window.scrollY;
-    }, { passive: true });
+    navHome?.addEventListener('click', () => {
+        updateNavActive('nav-about');
+        switchView('universo');
+    });
+
+    navGallery?.addEventListener('click', () => {
+        updateNavActive('nav-gallery');
+        switchView('galeria');
+    });
+
+    navContact?.addEventListener('click', () => {
+        updateNavActive('nav-contact');
+        // El scroll se maneja via inline onclick o podemos reforzarlo aquí:
+        document.querySelector('footer')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // 4. Smart Nav Autohide - ELIMINADO para mantener botones fijos según solicitud
 
     // 5. Lightbox Logic
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
     const lightboxClose = document.getElementById('lightbox-close');
     const galleryItems = document.querySelectorAll('.gallery-item');
 
     if (lightbox && lightboxImg && lightboxClose) {
         galleryItems.forEach(item => {
             item.addEventListener('click', (e) => {
-                const src = (e.target as HTMLImageElement).src;
+                const target = e.target as HTMLImageElement;
+                const src = target.src;
+                const caption = target.getAttribute('data-caption');
+
                 if (src) {
                     (lightboxImg as HTMLImageElement).src = src;
+
+                    if (lightboxCaption) {
+                        if (caption) {
+                            lightboxCaption.textContent = caption;
+                            lightboxCaption.classList.remove('hidden');
+                        } else {
+                            lightboxCaption.textContent = '';
+                            lightboxCaption.classList.add('hidden');
+                        }
+                    }
+
                     lightbox.classList.remove('hidden');
                     // Add slight delay for opacity transition to trigger
                     setTimeout(() => lightbox.classList.remove('opacity-0'), 10);

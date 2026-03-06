@@ -4,23 +4,32 @@
 
 ## 1. El Propósito Guía (Outcome)
 
-Construir una experiencia digital fluida que sirva como galería personal, organizando los diferentes estilos de dibujo ("Anime", "Chubi", "Vent Art", "Cuentos") con cambios de atmósfera dinámicos mientras se hace scroll, e incluyendo una Galería Mágica inmersiva.
+Construir una experiencia digital minimalista pero juguetona y creativa que sirva como galería personal para Dolly Rodentia, priorizando la claridad visual y la presentación íntegra de sus obras.
 
 ## 2. Definición del Artefacto (Output)
 
 - **Framework:** Vanilla Typescript + Vite.
-- **Estilos:** TailwindCSS v4 (Variables oklch para transiciones fluidas de color).
-- **Tipografías:** "Winky Milky" (Display) y "Welcome Darling" (Sans).
-- **Estructura Base:** SPA ligero con dos vistas principales (`view-universo` y `view-galeria`) con navegación manual en DOM y animaciones basadas en `IntersectionObserver`.
+- **Estilos:** TailwindCSS v4.
+- **Estética y Estilo**:
+    *   **Atmósfera Principal**: Minimalista, limpia, "playful". Fondo global con transiciones suaves (**muerte suave**) administradas por el body.
+    *   **Temas de Sección**:
+        *   "Algunos dibujos": Fondo rosado suave (oklch 96% 0.04 350) con cuadrícula sutil.
+        *   "Vent Art": Oscuridad brutal (oklch 10% 0.1 0) con **cuadrícula temática oscura**.
+        *   "Cuentos": Psicodelia pastel aplicada a la sección.
+        *   "Footer": Cierre sólido en atmósfera púrpura profunda, sin transiciones de color.
+    *   **Elementos Interactivos**:
+        *   Gato con sombrero: Inclinación dinámica de 12° a la derecha en hover.
+        *   Gato meditando: Reemplazo de imagen por versión activa y escala suave (1.1).
+- **Estructura Base:** SPA ligero con secciones despejadas y enfoque en la visualización completa de ilustraciones.
 
 ## 3. Requisitos de Usuario
 
-- [x] Repositorio limpio (borrón y cuenta nueva).
-- [x] Navegación SPA fluida sin dependencias pesadas.
-- [x] Transiciones automáticas de "atmósfera" (color de fondo) por sección.
-- [x] Galería con Masonry layout para optimizar el espacio entre imágenes.
-- [x] Modal Lightbox integrado para la galería.
-- [x] Animaciones "fade-up" al hacer scroll en los elementos.
+- [x] [TASK-040] Implementación de Hero Minimalista con líneas rosas.
+- [x] [TASK-042] Re-implementación de Gatos Interactivos (Base 12deg / Escala 1.1).
+- [x] [TASK-043] Restauración de Psicodelia Pastel y eliminación de cuadrícula en Cuentos.
+- [x] [TASK-072] Reversión de transiciones complejas y restauración de estabilidad global.
+- [x] [TASK-045] Ajuste de cadencia para entrada a Vent Art (2.5s).
+- [x] [TASK-054] Refinamiento de fondo del Hero (Contraste y suavizado).
 
 ## 4. Límites y Restricciones (Límites Intransgredibles)
 
